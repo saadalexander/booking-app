@@ -3,7 +3,7 @@
 A booking app for one coach, consultant or practitioner. It takes the best parts of Calendly and
 Cal.com and runs on your own Cloudflare account, so your clients' details stay with you.
 
-Version **1.1.0**. See [CHANGELOG.md](CHANGELOG.md) for what's new.
+Version **1.1.1**. See [CHANGELOG.md](CHANGELOG.md) for what's new.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/saadalexander/booking-app)
 
@@ -33,16 +33,28 @@ used for every session).
 
 Everything happens in your web browser. You need:
 
-- a free [Cloudflare](https://dash.cloudflare.com/sign-up) account;
+- a [Cloudflare](https://dash.cloudflare.com/sign-up) account on the **Workers Paid** plan
+  (US$5 a month, see step 1);
 - a free [GitHub](https://github.com/signup) account (Cloudflare keeps your copy of the app there);
 - the Google account that has your calendar.
 
-### 1. Switch on file storage in Cloudflare (once)
+### 1. Switch on Workers Paid and file storage in Cloudflare (once)
 
-Clients can upload files on your booking form, and these are kept in Cloudflare's private file
-storage, called R2. In the [Cloudflare dashboard](https://dash.cloudflare.com), click
-**R2 Object Storage** in the left menu and follow the steps to switch it on. Cloudflare may ask for a
-card. The free tier (10 GB) is far more than a booking app uses, so you shouldn't be charged.
+**Workers Paid (US$5 a month, required).** Cloudflare's free plan allows each page load about 10ms
+of processing. A booking page needs more (usually 30 to 300ms), so on the free plan most visitors
+get an error page ("Worker exceeded resource limits", error 1102) instead of your booking form.
+Cloudflare sometimes lets the extra time through for a while, so a new site can look fine and then
+start failing. Workers Paid allows up to 30 seconds per page load and includes 10 million requests a
+month, far more than a booking app uses.
+
+In the [Cloudflare dashboard](https://dash.cloudflare.com), open **Workers & Pages** → **Plans**
+(or go straight to [dash.cloudflare.com/?to=/:account/workers/plans](https://dash.cloudflare.com/?to=/:account/workers/plans)),
+choose **Workers Paid** and confirm. It covers every app on your account.
+
+**File storage (R2, free).** Clients can upload files on your booking form, and these are kept in
+Cloudflare's private file storage, called R2. Click **R2 Object Storage** in the left menu and follow
+the steps to switch it on. The free tier (10 GB) is far more than a booking app uses, so you
+shouldn't be charged for it.
 
 ### 2. Click "Deploy to Cloudflare"
 
@@ -172,6 +184,7 @@ it already made.
 
 | What you see | What to do |
 | --- | --- |
+| Pages show "Worker exceeded resource limits" (error 1102 or 503), often only some of the time | Your Cloudflare account is on the free plan. Switch on **Workers Paid** (step 1). Nothing else needs changing: the site works as soon as the plan is active. |
 | The Cloudflare build fails with "Couldn't create file storage (R2)" | Switch on R2 (step 1), then click **Retry build** in Cloudflare. |
 | "No dashboard password has been set" | Cloudflare → your app → **Settings** → **Variables and Secrets** → **Add**, type **Secret**, name `ADMIN_PASSWORD`. |
 | Forgot the dashboard password | Same place: edit `ADMIN_PASSWORD` and save. |

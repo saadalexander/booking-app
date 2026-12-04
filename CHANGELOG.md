@@ -8,6 +8,17 @@ Each version lists what changed. Version numbers follow the pattern **major.mino
 
 To update your copy, see "Getting updates" in the [README](README.md).
 
+## 1.1.1 - 4 December 2026
+
+Setup instructions only. Nothing changes in the app, and you don't need to update.
+
+### Workers Paid is required
+A booking page needs more processing time than Cloudflare's free plan allows (about 10ms per page
+load). On the free plan most visitors see "Worker exceeded resource limits" (error 1102 or 503)
+instead of the booking form, sometimes only after the site has worked for a while. The README now
+asks for **Workers Paid** (US$5 a month) in step 1, and the troubleshooting table explains the error.
+If your site shows it, switch on Workers Paid in Cloudflare: **Workers & Pages** → **Plans**.
+
 ## 1.1.0 — 17 November 2026
 
 Setting up a new copy no longer needs Terminal.

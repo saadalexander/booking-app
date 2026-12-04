@@ -217,7 +217,8 @@ SAFE_MODE_REDIRECT_TO="${o.ownerEmail}"
 
 async function setupCloudflare() {
   say(bold("Cloudflare setup — puts your own copy online"));
-  say("You need a Cloudflare account (the free plan works to start; Workers Paid is $5/month for more traffic).");
+  say("You need a Cloudflare account on the Workers Paid plan (US$5/month). The free plan's 10ms limit per page load is too little: most booking pages would fail with \"Worker exceeded resource limits\".");
+  say("Switch it on at https://dash.cloudflare.com/?to=/:account/workers/plans before you go live.");
   say("No Terminal? The README's \"Deploy to Cloudflare\" button does all of this in your browser instead.");
   const existing = existsSync("wrangler.jsonc") ? readFileSync("wrangler.jsonc", "utf8") : "";
   if (/"database_id"\s*:\s*"[0-9a-f-]{36}"/.test(existing) && !force) {
